@@ -18,7 +18,7 @@ const additional = projects.filter((project) => !project.featured);
 function ProjectLinks({ project }) {
   // Private repos 403 for visitors, so never link their source.
   const sourceUrl = project.private ? null : project.github;
-  if (!project.live && !sourceUrl && !project.store) return null;
+  if (!project.live && !sourceUrl && !project.store && !project.agensi) return null;
   return (
     <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
       {project.live && (
@@ -41,6 +41,17 @@ function ProjectLinks({ project }) {
           aria-label={`View ${project.title} source`}
         >
           <FaGithub size={15} /> Source code
+        </a>
+      )}
+      {project.agensi && (
+        <a
+          href={project.agensi}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-slate-700 hover:underline"
+          aria-label={`Get ${project.title} on Agensi`}
+        >
+          <ArrowUpRight size={15} /> Get on Agensi
         </a>
       )}
       {project.store && (

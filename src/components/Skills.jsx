@@ -105,7 +105,7 @@ export default function Skills() {
               className="inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors duration-200 hover:border-primary-300 hover:text-primary-700 font-medium text-sm"
             >
               <ArrowUpRight size={16} aria-hidden="true" />
-              18 AI agent skills on Agensi
+              21 AI agent skills on Agensi
             </a>
             <a
               href="https://takbirzaman.gumroad.com"
