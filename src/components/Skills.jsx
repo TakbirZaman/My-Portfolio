@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { springIOS } from "../lib/motion";
 import { skillTags } from "../data/portfolioData";
 import { SiLeetcode } from "react-icons/si";
+import { ArrowUpRight, ShoppingBag } from "lucide-react";
 
 const tagClass = "bg-slate-50 text-slate-700 border-slate-200";
 
@@ -94,8 +95,26 @@ export default function Skills() {
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors duration-200 hover:border-primary-300 hover:text-primary-700 font-medium text-sm"
             >
-              <SiLeetcode size={16} />
+              <SiLeetcode size={16} aria-hidden="true" />
               LeetCode
+            </a>
+            <a
+              href="https://www.agensi.io/creators/takbir-zaman-bhuiyan"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors duration-200 hover:border-primary-300 hover:text-primary-700 font-medium text-sm"
+            >
+              <ArrowUpRight size={16} aria-hidden="true" />
+              18 AI agent skills on Agensi
+            </a>
+            <a
+              href="https://takbirzaman.gumroad.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors duration-200 hover:border-primary-300 hover:text-primary-700 font-medium text-sm"
+            >
+              <ShoppingBag size={16} aria-hidden="true" />
+              Products on Gumroad
             </a>
           </div>
         </motion.div>

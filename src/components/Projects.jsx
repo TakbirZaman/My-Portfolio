@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useInView } from "react-intersection-observer";
 import { motion } from "framer-motion";
-import { ExternalLink, ArrowUpRight } from "lucide-react";
+import { ExternalLink, ArrowUpRight, ShoppingBag } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { projects } from "../data/portfolioData";
 import { springSoft } from "../lib/motion";
@@ -16,7 +16,9 @@ const featured = projects
 const additional = projects.filter((project) => !project.featured);
 
 function ProjectLinks({ project }) {
-  if (!project.live && !project.github) return null;
+  // Private repos 403 for visitors, so never link their source.
+  const sourceUrl = project.private ? null : project.github;
+  if (!project.live && !sourceUrl && !project.store) return null;
   return (
     <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
       {project.live && (
@@ -30,15 +32,26 @@ function ProjectLinks({ project }) {
           <ExternalLink size={15} /> Open demo
         </a>
       )}
-      {project.github && (
+      {sourceUrl && (
         <a
-          href={project.github}
+          href={sourceUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-slate-700 hover:underline"
           aria-label={`View ${project.title} source`}
         >
           <FaGithub size={15} /> Source code
+        </a>
+      )}
+      {project.store && (
+        <a
+          href={project.store}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-slate-700 hover:underline"
+          aria-label={`Buy ${project.title} on Gumroad`}
+        >
+          <ShoppingBag size={15} /> Buy on Gumroad
         </a>
       )}
     </div>

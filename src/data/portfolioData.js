@@ -259,6 +259,7 @@ export const projects = [
     color: "teal",
     live: "https://ridepricebd.netlify.app",
     github: "https://github.com/TakbirZaman/RidePriceBD",
+    store: "https://takbirzaman.gumroad.com/l/ridepricebd",
     featured: false,
     image: ridePriceImg,
   },
@@ -332,6 +333,7 @@ export const projects = [
     color: "indigo",
     live: "https://takbirzaman-rag-chatbot.streamlit.app",
     github: "https://github.com/TakbirZaman/rag-chatbot",
+    store: "https://takbirzaman.gumroad.com/l/rag-chatbot",
     featured: false,
     image: ragChatbotImg,
   },
@@ -412,7 +414,8 @@ export const projects = [
     category: "Systems",
     color: "teal",
     live: null,
-    github: "https://github.com/TakbirZaman/Universal-Studio-ToolKit",
+    github: "https://github.com/TakbirZaman/Universal-Studio-ToolKit-Downloads",
+    store: "https://takbirzaman.gumroad.com/l/universal-studio-toolkit",
     featured: false,
     image: universalStudioToolkitImg,
   },
@@ -437,6 +440,7 @@ export const projects = [
     color: "amber",
     live: null,
     github: "https://github.com/TakbirZaman/hook-desk",
+    store: "https://takbirzaman.gumroad.com/l/hookdesk",
     featured: true,
     image: hookDeskImg,
     caseStudy: {
@@ -511,6 +515,17 @@ export const projects = [
     featured: false,
   },
   {
+    title: "Infer-Bench: LLM Inference Benchmark Lab",
+    description:
+      "A reproducible lab for benchmarking LLM inference optimizations — Flash Attention/SDPA, INT8/NF4 quantization, and speculative decoding — against a frozen baseline with TTFT, inter-token latency, throughput, peak VRAM, and output-quality drift. Verified on a Colab Tesla T4: SDPA reached 33.8 tok/s vs a 31.1 tok/s baseline, speculative decoding matched the baseline exactly, and NF4 was rejected by the quality gate at 0.31 token agreement.",
+    tech: ["Python", "PyTorch", "CUDA", "Quantization", "Flash Attention"],
+    category: "AI/ML",
+    color: "violet",
+    live: null,
+    github: "https://github.com/TakbirZaman/infer-bench",
+    featured: false,
+  },
+  {
     title: "Hardware Blueprint Studio",
     description:
       "An agent skill that turns a plain-language hardware idea into a buildable package: feasibility verdict, sourced BOM, power budget, pin-level wiring diagram, build steps, and starter firmware.",
@@ -530,6 +545,29 @@ export const projects = [
     color: "amber",
     live: null,
     github: "https://github.com/TakbirZaman/open-higgsfield-skills",
+    featured: false,
+  },
+  {
+    title: "ShipReel: Product Launch Kit Skill",
+    description:
+      "An agent skill that turns any project — a GitHub repo, website, screenshots, or a plain description — into a complete launch kit: promo video in 16:9, 9:16, and 1:1, burned-in English and Bangla captions, a thumbnail, ready-to-post copy for X, Product Hunt, LinkedIn, and Facebook, and a QA report.",
+    tech: ["Python", "HyperFrames", "Agent Skills", "Video"],
+    category: "Automation",
+    color: "amber",
+    live: null,
+    github: "https://github.com/TakbirZaman/ship-reels",
+    featured: false,
+  },
+  {
+    title: "BossApp: Personal AI Assistant Shell",
+    description:
+      "A native Android shell around a personal AI assistant PWA served from a Cloudflare Worker — chat, tasks, agents, and settings with history synced to Telegram memory and async job results. The APK is built by GitHub Actions with the access token injected at build time; the repo stays private because the installed app holds a personal credential.",
+    tech: ["Android", "Java", "WebView", "PWA", "Cloudflare Workers"],
+    category: "Automation",
+    color: "amber",
+    live: null,
+    github: null,
+    private: true,
     featured: false,
   },
   {
@@ -612,6 +650,7 @@ export const projects = [
     color: "teal",
     live: "https://daily-cash-gamma.vercel.app",
     github: "https://github.com/TakbirZaman/Daily-Cash",
+    store: "https://takbirzaman.gumroad.com/l/daily-cash",
     featured: false,
   },
   {
@@ -756,6 +795,17 @@ export const projects = [
     color: "violet",
     live: null,
     github: "https://github.com/TakbirZaman/Phishing-link-detector",
+    featured: false,
+  },
+  {
+    title: "MR-KGAT Ablation Study: Drug Side-Effect Prediction",
+    description:
+      "Supplementary code for a journal manuscript: eight notebooks isolating each MR-KGAT innovation — K-Bins degree stratification, a 3-channel multi-relation graph, and relation-aware graph attention — in leave-one-out and single-innovation configurations for drug side-effect prediction on a knowledge graph. Dataset and code are public (CC0/MIT) with a Zenodo DOI.",
+    tech: ["Python", "PyTorch", "Knowledge Graphs", "Graph Attention", "Jupyter"],
+    category: "AI/ML",
+    color: "violet",
+    live: null,
+    github: "https://github.com/TakbirZaman/mr-kgat-ablation-study",
     featured: false,
   },
 ];
