@@ -6,11 +6,9 @@ import { FaGithub } from "react-icons/fa";
 import { projects } from "../data/portfolioData";
 import { springSoft } from "../lib/motion";
 
-const allCategories = [...new Set(projects.map((project) => project.category))];
 const categories = [
   "All",
-  ...(allCategories.includes("Agent Skills") ? ["Agent Skills"] : []),
-  ...allCategories.filter((c) => c !== "Agent Skills"),
+  ...new Set(projects.map((project) => project.category)),
 ];
 const featured = projects
   .filter((project) => project.featured)
@@ -20,7 +18,7 @@ const additional = projects.filter((project) => !project.featured);
 function ProjectLinks({ project }) {
   // Private repos 403 for visitors, so never link their source.
   const sourceUrl = project.private ? null : project.github;
-  if (!project.live && !sourceUrl && !project.store && !project.agensi) return null;
+  if (!project.live && !sourceUrl && !project.store) return null;
   return (
     <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
       {project.live && (
@@ -43,17 +41,6 @@ function ProjectLinks({ project }) {
           aria-label={`View ${project.title} source`}
         >
           <FaGithub size={15} /> Source code
-        </a>
-      )}
-      {project.agensi && (
-        <a
-          href={project.agensi}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-slate-700 hover:underline"
-          aria-label={`Get ${project.title} on Agensi`}
-        >
-          <ArrowUpRight size={15} /> Get on Agensi
         </a>
       )}
       {project.store && (
@@ -269,7 +256,7 @@ export default function Projects() {
                       <p className="text-xs font-semibold text-primary-700">
                         {project.category}
                       </p>
-                      {project.private && !project.agensi && !project.store && (
+                      {project.private && !project.store && (
                         <span className="text-[10px] font-medium text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded">
                           Private
                         </span>
