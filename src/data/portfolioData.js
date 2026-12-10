@@ -508,7 +508,7 @@ export const projects = [
     description:
       "An agent skill that audits hardware and benchmarks LLM inference one variable at a time, measuring TTFT, ITL, throughput, peak VRAM, and quality drift against a baseline.",
     tech: ["Python", "LLM", "Benchmarking", "GPU"],
-    category: "AI/ML",
+    category: "Agent Skills",
     color: "violet",
     live: null,
     github: "https://github.com/TakbirZaman/llm-inference-optimizer",
@@ -553,7 +553,7 @@ export const projects = [
     description:
       "An agent skill that turns any project — a GitHub repo, website, screenshots, or a plain description — into a complete launch kit: promo video in 16:9, 9:16, and 1:1, burned-in English and Bangla captions, a thumbnail, ready-to-post copy for X, Product Hunt, LinkedIn, and Facebook, and a QA report.",
     tech: ["Python", "HyperFrames", "Agent Skills", "Video"],
-    category: "Automation",
+    category: "Agent Skills",
     color: "amber",
     live: null,
     github: "https://github.com/TakbirZaman/ship-reels",
@@ -577,7 +577,7 @@ export const projects = [
     description:
       "An agent skill to build, harden, and verify web scrapers with evidence-gated QA. Covers Playwright-based scraping, failure handling, and verification checks.",
     tech: ["Python", "Playwright", "Automation", "QA"],
-    category: "Automation",
+    category: "Agent Skills",
     color: "amber",
     live: null,
     github: "https://github.com/TakbirZaman/web-scraper-qa-studio",
@@ -590,7 +590,7 @@ export const projects = [
     description:
       "An agent skill for technical SEO, AEO/GEO optimization, conversion audits, and signal-based B2B outreach.",
     tech: ["Python", "SEO", "AEO", "Marketing"],
-    category: "Automation",
+    category: "Agent Skills",
     color: "amber",
     live: null,
     github: "https://github.com/TakbirZaman/seo-aeo-growth-studio",
@@ -603,7 +603,7 @@ export const projects = [
     description:
       "An agent skill for security-focused code review, OWASP audit, and regression tests for every fix.",
     tech: ["Python", "OWASP", "Code Review", "Testing"],
-    category: "Automation",
+    category: "Agent Skills",
     color: "amber",
     live: null,
     github: "https://github.com/TakbirZaman/security-test-review-studio",
@@ -616,7 +616,7 @@ export const projects = [
     description:
       "An agent skill that audits ML pipelines for data leakage and builds adversarial LLM evaluation suites.",
     tech: ["Python", "MLOps", "Data Leakage", "LLM Evaluation"],
-    category: "AI/ML",
+    category: "Agent Skills",
     color: "violet",
     live: null,
     github: "https://github.com/TakbirZaman/ml-audit-eval-studio",
@@ -629,7 +629,7 @@ export const projects = [
     description:
       "An agent skill for executive-grade .docx, .pptx, and .xlsx deliverables with an automated pre-export lint gate.",
     tech: ["Python", "DOCX", "PPTX", "XLSX"],
-    category: "Automation",
+    category: "Agent Skills",
     color: "amber",
     live: null,
     github: "https://github.com/TakbirZaman/docs-slides-sheets-studio",
@@ -638,22 +638,11 @@ export const projects = [
     featured: false,
   },
   {
-    title: "Developer Studio: Packaged Agent Skills",
-    description:
-      "A bundle of packaged agent skills including fullstack-studio, laravel-studio, and python-studio, with reusable workflows and references.",
-    tech: ["Shell", "Agent Skills", "Laravel", "Next.js", "Python"],
-    category: "Automation",
-    color: "amber",
-    live: null,
-    github: "https://github.com/TakbirZaman/Devoloper-Studio",
-    featured: false,
-  },
-  {
     title: "Fullstack Studio",
     description:
       "End-to-end MERN and PERN engineering as an agent skill: Next.js + TypeScript architecture, REST APIs with validation, security passes, code review, and conversion-focused landing pages.",
     tech: ["Next.js", "TypeScript", "REST APIs", "PostgreSQL"],
-    category: "Full Stack",
+    category: "Agent Skills",
     color: "indigo",
     live: null,
     github: null,
@@ -665,7 +654,7 @@ export const projects = [
     description:
       "Senior Laravel engineering as an agent skill: Eloquent and migrations, API resources and form requests, Sanctum auth, queues, Livewire and Inertia, Cashier payments, and Pest testing.",
     tech: ["Laravel", "PHP", "Eloquent", "PostgreSQL"],
-    category: "Full Stack",
+    category: "Agent Skills",
     color: "indigo",
     live: null,
     github: null,
@@ -677,7 +666,7 @@ export const projects = [
     description:
       "Senior Python engineering as an agent skill: FastAPI, Django, and Flask backends with SQLAlchemy, Pydantic, pytest, Celery, packaging with uv, and Docker deployment.",
     tech: ["Python", "FastAPI", "SQLAlchemy", "Pydantic"],
-    category: "Backend",
+    category: "Agent Skills",
     color: "indigo",
     live: null,
     github: null,
@@ -689,7 +678,7 @@ export const projects = [
     description:
       "Senior Java engineering as an agent skill: clean OOP and SOLID design, Spring Boot and Spring Security services, JPA/Hibernate data access, JUnit testing, and JVM performance work.",
     tech: ["Java", "Spring Boot", "JPA", "JUnit"],
-    category: "Backend",
+    category: "Agent Skills",
     color: "indigo",
     live: null,
     github: null,
@@ -701,7 +690,7 @@ export const projects = [
     description:
       "Senior C++ and Rust engineering as an agent skill: memory safety, performance optimization, and modern build systems for systems code that does not crash.",
     tech: ["C++", "Rust", "Performance", "Build Systems"],
-    category: "Systems",
+    category: "Agent Skills",
     color: "indigo",
     live: null,
     github: null,
@@ -713,7 +702,7 @@ export const projects = [
     description:
       "Full-stack .NET engineering as an agent skill: ASP.NET Core and EF Core backends with SQL Server, paired with modern React TypeScript interfaces.",
     tech: ["ASP.NET Core", "EF Core", "React", "SQL Server"],
-    category: "Full Stack",
+    category: "Agent Skills",
     color: "indigo",
     live: null,
     github: null,
@@ -725,7 +714,7 @@ export const projects = [
     description:
       "A free agent skill that turns an automation idea into a step-by-step n8n build plan: trigger, nodes, credentials, safety guards, and a test checklist before you build.",
     tech: ["n8n", "Automation", "Workflow Design"],
-    category: "Automation",
+    category: "Agent Skills",
     color: "amber",
     live: null,
     github: null,
@@ -737,7 +726,7 @@ export const projects = [
     description:
       "A free agent skill that scores a saved web page for the SEO basics that block Google and AI search, and returns a prioritized fix list — no live crawl needed.",
     tech: ["SEO", "Technical Audit", "AI Search"],
-    category: "Automation",
+    category: "Agent Skills",
     color: "amber",
     live: null,
     github: null,
@@ -749,7 +738,7 @@ export const projects = [
     description:
       "An n8n workflow that turns application emails into an organized, scored candidate pipeline: an LLM extracts and scores candidates against the job description, logs them to Google Sheets, acknowledges applicants, and alerts on Telegram.",
     tech: ["n8n", "Gmail", "LLM", "Google Sheets"],
-    category: "Automation",
+    category: "Agent Skills",
     color: "amber",
     live: null,
     github: null,
@@ -761,7 +750,7 @@ export const projects = [
     description:
       "An n8n workflow where a Gemini sales agent replies to Facebook Messenger messages and post comments from your own business data, logging every lead to a spreadsheet.",
     tech: ["n8n", "Facebook", "Gemini", "Automation"],
-    category: "Automation",
+    category: "Agent Skills",
     color: "amber",
     live: null,
     github: null,
@@ -773,7 +762,7 @@ export const projects = [
     description:
       "An n8n agent that automates Facebook Messenger replies using an AI agent that learns from your Google Sheets and logs every lead.",
     tech: ["n8n", "Messenger", "AI Agent", "Google Sheets"],
-    category: "Automation",
+    category: "Agent Skills",
     color: "amber",
     live: null,
     github: null,
@@ -785,7 +774,7 @@ export const projects = [
     description:
       "An n8n workflow that pulls fresh remote-job listings on a schedule, filters them by your keywords, logs matches to Google Sheets, and messages them to you on Telegram.",
     tech: ["n8n", "Telegram", "Automation", "Google Sheets"],
-    category: "Automation",
+    category: "Agent Skills",
     color: "amber",
     live: null,
     github: null,
@@ -797,7 +786,7 @@ export const projects = [
     description:
       "An agent skill that cleans up videos for social media: removing silences, leveling audio, and adding professional captions with platform-specific reframing.",
     tech: ["Video Editing", "Captions", "Automation"],
-    category: "Automation",
+    category: "Agent Skills",
     color: "amber",
     live: null,
     github: null,
@@ -932,7 +921,7 @@ export const projects = [
     description:
       "An AI-powered email assistant that uses OpenRouter LLMs to generate context-aware email replies.",
     tech: ["Python", "LLM", "OpenRouter", "Automation"],
-    category: "Automation",
+    category: "Agent Skills",
     color: "amber",
     live: null,
     github: "https://github.com/TakbirZaman/Email-auto-responder",

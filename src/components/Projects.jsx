@@ -6,9 +6,11 @@ import { FaGithub } from "react-icons/fa";
 import { projects } from "../data/portfolioData";
 import { springSoft } from "../lib/motion";
 
+const allCategories = [...new Set(projects.map((project) => project.category))];
 const categories = [
   "All",
-  ...new Set(projects.map((project) => project.category)),
+  ...(allCategories.includes("Agent Skills") ? ["Agent Skills"] : []),
+  ...allCategories.filter((c) => c !== "Agent Skills"),
 ];
 const featured = projects
   .filter((project) => project.featured)
@@ -267,7 +269,7 @@ export default function Projects() {
                       <p className="text-xs font-semibold text-primary-700">
                         {project.category}
                       </p>
-                      {project.private && (
+                      {project.private && !project.agensi && !project.store && (
                         <span className="text-[10px] font-medium text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded">
                           Private
                         </span>
