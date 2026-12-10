@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ExternalLink, ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { projects } from "../data/portfolioData";
+import { springSoft } from "../lib/motion";
 
 const categories = [
   "All",
@@ -15,6 +16,7 @@ const featured = projects
 const additional = projects.filter((project) => !project.featured);
 
 function ProjectLinks({ project }) {
+  if (!project.live && !project.github) return null;
   return (
     <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
       {project.live && (
@@ -28,15 +30,17 @@ function ProjectLinks({ project }) {
           <ExternalLink size={15} /> Open demo
         </a>
       )}
-      <a
-        href={project.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 text-slate-700 hover:underline"
-        aria-label={`View ${project.title} source`}
-      >
-        <FaGithub size={15} /> Source code
-      </a>
+      {project.github && (
+        <a
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-slate-700 hover:underline"
+          aria-label={`View ${project.title} source`}
+        >
+          <FaGithub size={15} /> Source code
+        </a>
+      )}
     </div>
   );
 }
@@ -125,11 +129,11 @@ export default function Projects() {
     >
       <div className="container-max">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          initial={{ opacity: 0, y: 20, scale: 0.98 }}
+          animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
           className="mb-10"
         >
-          <p className="text-primary-700 font-semibold text-sm tracking-widest uppercase mb-3">
+          <p className="text-primary-700 font-medium text-sm text-primary-700 mb-3">
             Selected work
           </p>
           <h2 className="section-title">
@@ -154,7 +158,7 @@ export default function Projects() {
                 setShowAll(false);
               }}
               aria-pressed={activeFilter === category}
-              className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors ${activeFilter === category ? "bg-primary-600 text-white border-primary-600" : "bg-white text-slate-700 border-slate-200 hover:border-primary-400"}`}
+              className={`inline-flex min-h-11 items-center px-4 py-2 rounded-lg text-sm font-medium border transition-[background-color,border-color,color,transform] duration-200 ease-out active:scale-[0.97] ${activeFilter === category ? "bg-primary-600 text-white border-primary-600" : "bg-white text-slate-700 border-slate-200 hover:border-primary-300 hover:text-primary-700"}`}
             >
               {category === "All" ? "Selected work" : category}
             </button>
@@ -162,8 +166,16 @@ export default function Projects() {
         </div>
         {isAll && (
           <div className="grid lg:grid-cols-3 gap-6 items-start">
-            {featured.map((project) => (
-              <article key={project.title} className="card overflow-hidden">
+            {featured.map((project, idx) => (
+              <motion.article
+                key={project.title}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ ...springSoft, delay: idx * 0.06 }}
+                whileHover={{ y: -6, scale: 1.01 }}
+                whileTap={{ scale: 0.99 }}
+                className="card overflow-hidden"
+              >
                 {project.image && (
                   <img
                     src={project.image}
@@ -184,7 +196,7 @@ export default function Projects() {
                       {project.caseStudy.status}
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 leading-snug mb-3">
+                  <h3 className="text-xl font-semibold text-slate-900 leading-snug mb-3">
                     {project.title}
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed mb-4">
@@ -206,26 +218,38 @@ export default function Projects() {
                   <ProjectLinks project={project} />
                   <CaseStudy project={project} />
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
         )}
         <div id="project-archive" className={visible.length ? "mt-10" : ""}>
           {visible.length > 0 && (
             <>
-              <h3 className="text-xl font-bold text-slate-900 mb-5">
+              <h3 className="text-xl font-semibold text-slate-900 mb-5">
                 {isAll ? "More projects" : `${activeFilter} projects`}
               </h3>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {visible.map((project) => (
-                  <article
+                {visible.map((project, idx) => (
+                  <motion.article
                     key={project.title}
+                    initial={{ opacity: 0, y: 16, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ ...springSoft, delay: Math.min(idx * 0.035, 0.28) }}
+                    whileHover={{ y: -4, scale: 1.01 }}
+                    whileTap={{ scale: 0.99 }}
                     className="card p-5 flex flex-col"
                   >
-                    <p className="text-xs font-semibold text-primary-700 mb-2">
-                      {project.category}
-                    </p>
-                    <h4 className="font-bold text-slate-900 mb-2">
+                    <div className="flex items-center gap-2 mb-2">
+                      <p className="text-xs font-semibold text-primary-700">
+                        {project.category}
+                      </p>
+                      {project.private && (
+                        <span className="text-[10px] font-medium text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded">
+                          Private
+                        </span>
+                      )}
+                    </div>
+                    <h4 className="font-semibold text-slate-900 mb-2">
                       {project.title}
                     </h4>
                     <p className="text-sm text-slate-600 leading-relaxed mb-5">
@@ -235,7 +259,7 @@ export default function Projects() {
                       <ProjectLinks project={project} />
                     </div>
                     {project.caseStudy && <CaseStudy project={project} />}
-                  </article>
+                  </motion.article>
                 ))}
               </div>
             </>

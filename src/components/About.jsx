@@ -1,13 +1,14 @@
 import { useInView } from "react-intersection-observer";
 import { motion } from "framer-motion";
-import { MapPin, GraduationCap, Briefcase, Code2 } from "lucide-react";
+import { springIOS } from "../lib/motion";
+import { MapPin, GraduationCap, Briefcase, BarChart3 } from "lucide-react";
 import { personalInfo } from "../data/portfolioData";
 
 const highlights = [
-  { icon: GraduationCap, label: "AIUB, BSc CSE", sub: "CGPA 3.76 / 4.0", color: "text-primary-600 bg-primary-50" },
-  { icon: Briefcase, label: "WebtrixLab + NNSEL", sub: "n8n workflows and web apps", color: "text-teal-600 bg-teal-50" },
-  { icon: Code2, label: "Shipped Projects", sub: "React • Node • Python", color: "text-violet-600 bg-violet-50" },
-  { icon: MapPin, label: "Dhaka, Bangladesh", sub: "Open to remote work", color: "text-amber-600 bg-amber-50" },
+  { icon: GraduationCap, label: "AIUB, BSc CSE", sub: "CGPA 3.76 / 4.0", color: "text-primary-700 bg-primary-50" },
+  { icon: Briefcase, label: "WebtrixLab + NNSEL", sub: "Web apps, data tools, automation", color: "text-primary-700 bg-primary-50" },
+  { icon: BarChart3, label: "Data & Analytics", sub: "Python • R • SQL", color: "text-primary-700 bg-primary-50" },
+  { icon: MapPin, label: "Dhaka, Bangladesh", sub: "Open to remote work", color: "text-primary-700 bg-primary-50" },
 ];
 
 export default function About() {
@@ -21,11 +22,11 @@ export default function About() {
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7 }}
+            transition={{ ...springIOS }}
             className="relative h-[480px] max-[380px]:h-[440px]"
           >
             {/* Main photo */}
-            <div className="absolute top-0 left-2 sm:left-4 w-52 sm:w-56 h-60 sm:h-64 rounded-3xl overflow-hidden border-4 border-white shadow-xl">
+            <div className="absolute top-0 left-2 sm:left-4 w-52 sm:w-56 h-60 sm:h-64 rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
               <img
                 src={personalInfo.photos.about}
                 alt="Takbir Zaman Bhuiyan portrait"
@@ -35,14 +36,14 @@ export default function About() {
                 decoding="async"
                 className="w-full h-full object-cover"
                 onError={(e) => {
-                  e.target.parentElement.classList.add("bg-gradient-to-br", "from-indigo-100", "to-violet-100");
+                  e.target.parentElement.classList.add("bg-slate-100");
                   e.target.style.display = "none";
                 }}
               />
             </div>
 
             {/* Secondary photo */}
-            <div className="absolute bottom-0 right-2 sm:right-4 w-48 sm:w-52 h-56 sm:h-60 rounded-3xl overflow-hidden border-4 border-white shadow-xl">
+            <div className="absolute bottom-0 right-2 sm:right-4 w-48 sm:w-52 h-56 sm:h-60 rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
               <img
                 src={personalInfo.photos.gallery}
                 alt="Takbir collaborating on project"
@@ -52,53 +53,41 @@ export default function About() {
                 decoding="async"
                 className="w-full h-full object-cover"
                 onError={(e) => {
-                  e.target.parentElement.classList.add("bg-gradient-to-br", "from-teal-100", "to-cyan-100");
+                  e.target.parentElement.classList.add("bg-slate-100");
                   e.target.style.display = "none";
                 }}
               />
             </div>
 
             {/* Middle overlap card */}
-            <div className="absolute top-1/2 -translate-y-1/2 right-0 left-0 mx-auto w-40 h-44 rounded-3xl bg-gradient-to-br from-primary-500 to-violet-600 shadow-2xl flex items-center justify-center border-4 border-white pointer-events-none" aria-hidden="true">
+            <div className="absolute top-1/2 -translate-y-1/2 right-0 left-0 mx-auto w-40 h-44 rounded-2xl bg-primary-600 shadow-sm flex items-center justify-center border-4 border-white pointer-events-none" aria-hidden="true">
               <div className="text-center text-white">
-                <p className="font-display font-bold text-3xl">3+</p>
+                <p className="font-display font-semibold text-3xl">3+</p>
                 <p className="text-xs font-medium opacity-90 mt-1">Years of<br/>Coding</p>
               </div>
             </div>
 
-            {/* Decorative dots - non-interactive */}
-            <div className="absolute top-4 right-0 grid grid-cols-4 gap-1.5 opacity-30 pointer-events-none" aria-hidden="true">
-              {Array.from({ length: 16 }).map((_, i) => (
-                <div key={i} className="w-1.5 h-1.5 rounded-full bg-primary-400" />
-              ))}
-            </div>
-            <div className="absolute bottom-4 left-0 grid grid-cols-4 gap-1.5 opacity-30 pointer-events-none" aria-hidden="true">
-              {Array.from({ length: 16 }).map((_, i) => (
-                <div key={i} className="w-1.5 h-1.5 rounded-full bg-teal-400" />
-              ))}
-            </div>
           </motion.div>
 
           {/* Right: Content */}
           <motion.div
             initial={{ opacity: 0, x: 40 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.15 }}
+            transition={{ ...springIOS, delay: 0.15 }}
           >
-            <p className="text-primary-600 font-semibold text-sm tracking-widest uppercase mb-3">About Me</p>
             <h2 className="section-title mb-5">
-              Building useful software with<br />
-              <span className="gradient-text">AI, automation, and the web.</span>
+              Turning data into decisions with<br />
+              <span className="text-primary-700">analytics, ML, and the web.</span>
             </h2>
 
             <p className="text-slate-600 leading-relaxed mb-4">
-              I graduated from <strong className="text-slate-800">AIUB</strong> with a degree in Computer Science and Engineering and a CGPA of <strong className="text-primary-600">3.76</strong>. I enjoy turning ideas into practical software, connecting machine learning models, backend services, and intuitive interfaces.
+              I graduated from <strong className="text-slate-800">AIUB</strong> with a degree in Computer Science and Engineering and a CGPA of <strong className="text-primary-600">3.76</strong>. I clean and model data in Python, R, and SQL, then build tools that put the results in front of the people who use them.
             </p>
             <p className="text-slate-600 leading-relaxed mb-6">
-              At <strong className="text-slate-800">WebtrixLab</strong>, I develop n8n workflows with Gemini and web applications with Next.js, FastAPI, and Node.js. During my internship at <strong className="text-slate-800">NN Services & Engineering Ltd. (NNSEL)</strong>, I built React components, integrated REST APIs, and improved application performance. My projects include <strong className="text-slate-800">TechCommerce</strong>, <strong className="text-slate-800">Air Canvas</strong>, <strong className="text-slate-800">RidePrice BD</strong>, <strong className="text-slate-800">Task Manager</strong>, and <strong className="text-slate-800">Construction Tracker</strong>.
+              At <strong className="text-slate-800">WebtrixLab</strong>, I build Next.js applications and n8n workflows that use Gemini and external APIs, checking AI-assisted output before it goes live. During my internship at <strong className="text-slate-800">NN Services & Engineering Ltd. (NNSEL)</strong>, I developed Node.js/Express REST APIs on PostgreSQL and built React interfaces for production apps. My projects include <strong className="text-slate-800">Customer Churn Predictor</strong>, <strong className="text-slate-800">Loan Approval Data Preprocessing</strong>, <strong className="text-slate-800">RidePrice BD</strong>, <strong className="text-slate-800">TechCommerce</strong>, and <strong className="text-slate-800">Air Canvas</strong>.
             </p>
             <p className="text-slate-600 leading-relaxed mb-8">
-              I take ownership of features from planning and development through deployment and ongoing improvements. I am looking for <strong className="text-slate-800">junior full-stack development</strong> opportunities in Dhaka and remotely.
+              I take ownership of work from requirements and analysis through development and deployment. I am looking for <strong className="text-slate-800">data analyst or business analyst</strong> opportunities in Dhaka and remotely.
             </p>
 
             {/* Highlights grid */}
@@ -110,7 +99,7 @@ export default function About() {
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-slate-800">{label}</p>
-                    <p className="text-xs text-slate-400">{sub}</p>
+                    <p className="text-xs text-slate-500">{sub}</p>
                   </div>
                 </div>
               ))}

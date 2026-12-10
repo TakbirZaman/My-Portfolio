@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useInView } from "react-intersection-observer";
 import { motion } from "framer-motion";
+import { springIOS } from "../lib/motion";
 import { Mail, MapPin, Send, CheckCircle2, Globe2, Copy } from "lucide-react";
 import { SiLeetcode } from "react-icons/si";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
@@ -12,8 +13,8 @@ const contactLinks = [
     label: "Email",
     value: personalInfo.email,
     href: `mailto:${personalInfo.email}`,
-    color: "bg-primary-50 text-primary-700 hover:bg-primary-100",
-    border: "border-primary-200",
+    color: "bg-slate-50 text-slate-800 hover:bg-slate-100",
+    border: "border-slate-200",
   },
   {
     icon: FaGithub,
@@ -28,16 +29,16 @@ const contactLinks = [
     label: "LinkedIn",
     value: personalInfo.linkedin.replace(/https?:\/\//, ""),
     href: personalInfo.linkedin,
-    color: "bg-blue-50 text-blue-700 hover:bg-blue-100",
-    border: "border-blue-200",
+    color: "bg-slate-50 text-slate-800 hover:bg-slate-100",
+    border: "border-slate-200",
   },
   {
     icon: SiLeetcode,
     label: "LeetCode",
     value: "leetcode.com/u/takbirzaman",
     href: "https://leetcode.com/u/takbirzaman/",
-    color: "bg-orange-50 text-orange-700 hover:bg-orange-100",
-    border: "border-orange-200",
+    color: "bg-slate-50 text-slate-800 hover:bg-slate-100",
+    border: "border-slate-200",
   },
   {
     icon: Globe2,
@@ -52,8 +53,8 @@ const contactLinks = [
     label: "Location",
     value: personalInfo.location,
     href: `https://www.google.com/maps/search/${encodeURIComponent(personalInfo.location.split("·")[0].trim())}`,
-    color: "bg-teal-50 text-teal-700",
-    border: "border-teal-200",
+    color: "bg-slate-50 text-slate-800",
+    border: "border-slate-200",
   },
 ];
 
@@ -116,16 +117,13 @@ export default function Contact() {
       <div className="container-max">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-14"
+          initial={{ opacity: 0, y: 24, scale: 0.98 }}
+          animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
+          transition={{ ...springIOS }}
+          className="mb-14"
         >
-          <p className="text-teal-600 font-semibold text-sm tracking-widest uppercase mb-3">
-            Get In Touch
-          </p>
-          <h2 className="section-title text-4xl font-bold">Contact Me</h2>
-          <p className="section-subtitle max-w-lg mx-auto text-slate-500 mt-4">
+          <h2 className="section-title">Contact</h2>
+          <p className="section-subtitle max-w-lg mt-4">
             Have a role, a project, or a question in mind? I would be glad to hear from you.
           </p>
         </motion.div>
@@ -135,15 +133,15 @@ export default function Contact() {
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            transition={{ ...springIOS, delay: 0.1 }}
           >
-            <h3 className="font-display text-xl font-bold text-slate-900 mb-2">
+            <h3 className="font-display text-xl font-semibold text-slate-900 mb-2">
               Let’s discuss your next project
             </h3>
             <p className="text-slate-500 mb-4 leading-relaxed">
-              I am open to <strong className="text-slate-800">junior full-stack development</strong> roles in Dhaka and remotely. My automation experience supports the same application and API work. Email is the best way to reach me.
+              I am open to <strong className="text-slate-800">data analyst and business analyst</strong> roles in Dhaka and remotely, and I also take on full-stack builds. My analytics work in Python, R, and SQL pairs with hands-on web development. Email is the best way to reach me.
             </p>
-            <button onClick={copyEmail} className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-primary-700 bg-primary-50 border border-primary-200 px-3 py-1.5 rounded-full hover:bg-primary-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400">
+            <button onClick={copyEmail} className="mb-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary-700 bg-primary-50 border border-primary-200 px-3 py-1.5 rounded-lg hover:bg-primary-100 transition-colors">
               <Copy size={14} /> {copyStatus.email === "success" ? "Email copied" : "Copy email"}: {personalInfo.email}
             </button>
 
@@ -158,13 +156,13 @@ export default function Contact() {
                       href={href}
                       target={href.startsWith("http") ? "_blank" : undefined}
                       rel="noopener noreferrer"
-                      className={`flex items-center gap-4 p-4 rounded-2xl border transition-all duration-300 transform hover:-translate-y-1 ${color} ${border}`}
+                      className={`flex items-center gap-4 p-4 rounded-2xl border transition-[transform,background-color,border-color] duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.99] ${color} ${border}`}
                     >
                       <div className="w-10 h-10 rounded-xl bg-white/70 flex items-center justify-center shadow-sm">
                         <Icon size={18} />
                       </div>
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider opacity-60">{label}</p>
+                        <p className="text-xs font-medium text-slate-500">{label}</p>
                         <p className="font-medium text-sm">{value}</p>
                       </div>
                     </a>
@@ -174,7 +172,7 @@ export default function Contact() {
                         <Icon size={18} />
                       </div>
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider opacity-60">{label}</p>
+                        <p className="text-xs font-medium text-slate-500">{label}</p>
                         <p className="font-medium text-sm">{value}</p>
                       </div>
                     </div>
@@ -188,9 +186,9 @@ export default function Contact() {
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ ...springIOS, delay: 0.2 }}
           >
-            <div className="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-sm">
+            <div className="bg-slate-50 p-8 rounded-2xl border border-slate-200 shadow-sm">
               {submitted ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
@@ -199,17 +197,17 @@ export default function Contact() {
                   aria-live="polite"
                   className="flex flex-col items-center justify-center py-10 text-center"
                 >
-                  <div className="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mb-4">
-                    <CheckCircle2 size={32} className="text-teal-600" />
+                  <div className="w-16 h-16 bg-primary-50 rounded-full flex items-center justify-center mb-4">
+                    <CheckCircle2 size={32} className="text-primary-700" aria-hidden="true" />
                   </div>
-                  <h4 className="font-display font-bold text-xl text-slate-900 mb-2">Your email draft is ready</h4>
+                  <h4 className="font-display font-semibold text-xl text-slate-900 mb-2">Your email draft is ready</h4>
                   <p className="text-slate-500 text-sm">Complete and send your message in your email app. If no app opened, copy the draft below and paste it into Gmail, Outlook, or another email service. Send it to <a href={`mailto:${personalInfo.email}`} className="text-primary-700 underline">{personalInfo.email}</a>.</p>
                   {mailError && <p className="text-sm text-slate-600 mt-3">Your browser could not open an email app. You can still copy your draft below.</p>}
                   <label htmlFor="contact-draft" className="text-sm font-semibold text-slate-700 mt-5 mb-2 self-start">Your draft</label>
                   <textarea id="contact-draft" readOnly value={draft} rows={7} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-700" />
                   <div className="flex flex-wrap gap-3 mt-4">
-                    <button onClick={()=>setSubmitted(false)} className="text-sm bg-white border border-slate-200 px-4 py-2 rounded-xl hover:bg-slate-50">Edit message</button>
-                    <button onClick={copyDraft} className="text-sm bg-teal-600 text-white px-4 py-2 rounded-xl hover:bg-teal-700 flex items-center gap-1.5"><Copy size={14}/> Copy draft</button>
+                    <button onClick={()=>setSubmitted(false)} className="inline-flex min-h-11 items-center text-sm bg-white border border-slate-200 px-4 py-2 rounded-lg hover:bg-slate-50 font-medium transition-colors">Edit message</button>
+                    <button onClick={copyDraft} className="inline-flex min-h-11 items-center gap-1.5 text-sm bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 font-medium"><Copy size={14}/> Copy draft</button>
                   </div>
                 </motion.div>
               ) : (
@@ -227,7 +225,7 @@ export default function Contact() {
                       aria-describedby={errors.name ? "error-name" : undefined}
                       placeholder="Your full name"
                       autoComplete="name"
-                      className={`w-full px-4 py-3 rounded-xl border focus:ring-2 focus:border-transparent outline-none transition-all text-sm ${errors.name ? "border-red-300 focus:ring-red-400" : "border-slate-200 focus:ring-teal-500"}`}
+                      className={`w-full px-4 py-3 rounded-xl border focus:ring-2 focus:border-transparent outline-none transition-colors text-sm ${errors.name ? "border-red-300 focus:ring-red-400" : "border-slate-200 focus:ring-primary-500"}`}
                     />
                     {errors.name && <p id="error-name" className="text-xs text-red-600 mt-1">{errors.name}</p>}
                   </div>
@@ -244,7 +242,7 @@ export default function Contact() {
                       aria-describedby={errors.email ? "error-email" : undefined}
                       placeholder="you@company.com"
                       autoComplete="email"
-                      className={`w-full px-4 py-3 rounded-xl border focus:ring-2 focus:border-transparent outline-none transition-all text-sm ${errors.email ? "border-red-300 focus:ring-red-400" : "border-slate-200 focus:ring-teal-500"}`}
+                      className={`w-full px-4 py-3 rounded-xl border focus:ring-2 focus:border-transparent outline-none transition-colors text-sm ${errors.email ? "border-red-300 focus:ring-red-400" : "border-slate-200 focus:ring-primary-500"}`}
                     />
                     {errors.email && <p id="error-email" className="text-xs text-red-600 mt-1">{errors.email}</p>}
                   </div>
@@ -260,7 +258,7 @@ export default function Contact() {
                       aria-invalid={!!errors.message}
                       aria-describedby={errors.message ? "error-message" : undefined}
                       placeholder="Tell me about the role or the project"
-                      className={`w-full px-4 py-3 rounded-xl border focus:ring-2 focus:border-transparent outline-none transition-all text-sm resize-none ${errors.message ? "border-red-300 focus:ring-red-400" : "border-slate-200 focus:ring-teal-500"}`}
+                      className={`w-full px-4 py-3 rounded-xl border focus:ring-2 focus:border-transparent outline-none transition-colors text-sm resize-none ${errors.message ? "border-red-300 focus:ring-red-400" : "border-slate-200 focus:ring-primary-500"}`}
                     />
                     {errors.message && <p id="error-message" className="text-xs text-red-600 mt-1">{errors.message}</p>}
                   </div>
@@ -270,13 +268,13 @@ export default function Contact() {
                     <input id="contact-hp" type="text" name="honeypot" value={form.honeypot} onChange={handleChange} tabIndex={-1} autoComplete="off" />
                   </div>
                   <div className="flex gap-3">
-                    <button type="submit" className="flex-1 flex items-center justify-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-6 rounded-xl transition-colors shadow-lg shadow-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-teal-600">
+                    <button type="submit" className="flex-1 inline-flex min-h-11 items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white font-medium py-3 px-6 rounded-lg transition-colors">
                       <Send size={16} />
                       Open email app
                     </button>
-                    <button type="button" onClick={copyDraft} className="px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 flex items-center gap-1.5 text-sm font-semibold"><Copy size={14}/> Copy draft</button>
+                    <button type="button" onClick={copyDraft} className="inline-flex min-h-11 items-center gap-1.5 px-4 py-3 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-sm font-medium transition-colors"><Copy size={14}/> Copy draft</button>
                   </div>
-                  <p className="text-xs text-slate-400 text-center">This opens a draft in your email app. You will need to send it there. Your message is not submitted to this website. <a href={`mailto:${personalInfo.email}`} className="underline text-slate-600">Email me directly</a>.</p>
+                  <p className="text-xs text-slate-500 text-center">This opens a draft in your email app. You will need to send it there. Your message is not submitted to this website. <a href={`mailto:${personalInfo.email}`} className="underline text-slate-600">Email me directly</a>.</p>
                 </form>
               )}
               <p role="status" aria-live="polite" className="text-sm text-slate-600 mt-3">

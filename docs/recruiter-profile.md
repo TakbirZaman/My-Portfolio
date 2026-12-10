@@ -4,31 +4,33 @@ These drafts match the portfolio and resume. They have not been posted to Linked
 
 ## Headline
 
-Junior Full-Stack Developer | React, Next.js, Python & FastAPI | AIUB Graduate | AI Automation Experience
+Data & Business Analyst | Python, R, SQL | Full-Stack Developer | AIUB Graduate
 
 ## About
 
-I build web applications with React, Next.js, and Python, connecting user interfaces with APIs and databases. I graduated from AIUB with a BSc in Computer Science and Engineering and a CGPA of 3.76/4.00, and received the Dean's Award twice.
+I am a Computer Science graduate from AIUB (CGPA 3.76/4.00) looking for data analyst or business analyst roles. I clean and model data in Python, R, and SQL, and turn that work into tools people can use: a churn scoring app for analysts, a product-review clustering study, and a Dhaka ride fare estimator. I received the Dean's Award twice.
 
-At WebtrixLab, I work on full-stack applications and n8n automation workflows. During my software engineering internship at NN Services & Engineering Ltd., I built React components, integrated REST APIs, and improved application performance by reducing unnecessary renders and API calls.
+At WebtrixLab, I build Next.js applications and n8n automation workflows using Gemini and external APIs, checking AI-assisted output before it goes live. During my software engineering internship at NN Services & Engineering Ltd., I developed Node.js/Express REST APIs on PostgreSQL and built React interfaces for production applications.
 
-My selected personal projects show different parts of my engineering work:
+My selected projects show different parts of my work:
 
+- Customer Churn Predictor: batch churn scoring, customer segmentation, risk charts, and a prioritised account export with feature-sensitivity explanations.
+- Sentiment-Based Product Grouping: cleaned and tokenised Amazon reviews in R, built TF-IDF features, reduced them with PCA, and chose DBSCAN after comparing three clustering methods.
+- Loan Approval Data Preprocessing: a 201-record dataset prepared with imputation, IQR outlier capping, encoding, normalisation, and oversampling.
 - TechCommerce: a Next.js and FastAPI storefront with product comparisons, PC compatibility checks, and administrator authorization tests.
-- hookdesk: a signed webhook gateway with persistent queuing, retries, deduplication, and failure-handling tests.
-- Air Canvas: a webcam drawing application with gesture controls and separate canvas layers for persistent strokes.
 
-I am looking for junior full-stack development roles in Dhaka or remotely. My portfolio includes case studies, source links, and walkthroughs: https://takbirzamanbhuiyan-portfolio.vercel.app
+I am looking for data analyst or business analyst roles in Dhaka or remotely. My portfolio includes case studies, source links, and walkthroughs: https://takbirzamanbhuiyan-portfolio.vercel.app
 
 Contact: takbirzamanbhuiyan@gmail.com
 
 ## Featured links
 
 1. Portfolio: https://takbirzamanbhuiyan-portfolio.vercel.app
-2. TechCommerce source: https://github.com/TakbirZaman/TechCommerce
-3. hookdesk source: https://github.com/TakbirZaman/hook-desk
+2. Customer Churn Predictor source: https://github.com/TakbirZaman/Customer-Churn-Predictor
+3. TechCommerce source: https://github.com/TakbirZaman/TechCommerce
 4. Air Canvas source: https://github.com/TakbirZaman/Air-Canvas
 
-## Skills to emphasize for full-stack applications
+## Skills to emphasize for data and business analyst applications
 
-React, Next.js, TypeScript, JavaScript, Python, FastAPI, Node.js, REST APIs, PostgreSQL, Git.
+Python, R, SQL, data cleaning, EDA, feature engineering, data visualisation, statistics, scikit-learn, Power BI, Tableau, requirements analysis, and workflow design.
+

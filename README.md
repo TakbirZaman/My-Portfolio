@@ -1,6 +1,6 @@
 # Takbir Zaman Bhuiyan - Portfolio
 
-Personal portfolio for junior full-stack development opportunities. Built with React 19, Vite, Tailwind CSS, and Framer Motion.
+Personal portfolio for data analyst and business analyst opportunities, with full-stack project case studies. Built with React 19, Vite, Tailwind CSS, and Framer Motion.
 
 ## What to review
 

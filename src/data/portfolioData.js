@@ -21,9 +21,9 @@ import clientFlowImg from "../assets/client-flow.webp";
 
 export const personalInfo = {
   name: "Takbir Zaman Bhuiyan",
-  title: "Junior Full-Stack Developer",
-  tagline: "React · Next.js · Python · FastAPI",
-  bio: "I build web applications with React, Next.js, and Python, from user interfaces to APIs and databases. My experience includes a software engineering internship at NNSEL and full-stack development and automation work at WebtrixLab. I am looking for a junior full-stack role in Dhaka or remotely.",
+  title: "Data & Business Analyst · Full-Stack Developer",
+  tagline: "Python · R · SQL · React · Next.js",
+  bio: "Computer Science graduate from AIUB (CGPA 3.76 / 4.0) working toward data analyst and business analyst roles. I clean and model data in Python, R, and SQL, and turn that work into tools people can use: a churn scoring app for analysts, a product-review clustering study, and a Dhaka ride fare estimator. I also build client web apps and n8n automations at WebtrixLab.",
   location: "Dhaka, Bangladesh · Remote",
   email: "takbirzamanbhuiyan@gmail.com",
   phone: "+8801631107100",
@@ -41,9 +41,9 @@ export const personalInfo = {
 
 export const stats = [
   { label: "CGPA", value: "3.76", suffix: "/4.0" },
-  { label: "Case Studies", value: "3", suffix: "" },
+  { label: "Data Projects", value: "3", suffix: "" },
   { label: "Dean's Awards", value: "2", suffix: "×" },
-  { label: "Research Projects", value: "4", suffix: "" },
+  { label: "Research Projects", value: "5", suffix: "" },
 ];
 
 export const education = [
@@ -87,12 +87,12 @@ export const experience = [
   {
     role: "AI Automation & Full-Stack Developer",
     company: "WebtrixLab",
-    location: "Dhaka, Bangladesh",
+    location: "Dhaka, Bangladesh · Remote",
     period: "June 2026 to Present",
     type: "Part-time",
     highlights: [
-      "Build n8n workflows for messaging, applicant screening, and job alerts using Gemini and external APIs",
-      "Develop web applications from user interface to backend services and databases",
+      "Build and deploy client applications in Next.js, Node.js, and MongoDB, from requirements through to deployment",
+      "Develop n8n workflows for messaging, applicant screening, and job alerts using Gemini and external APIs, checking AI-assisted outputs before they go live",
       "Create automated content pipelines for scheduled publishing across client accounts",
       "Manage projects from requirements gathering through production deployment",
     ],
@@ -102,22 +102,23 @@ export const experience = [
     role: "Software Engineer Intern",
     company: "NNSEL",
     location: "Dhaka, Bangladesh",
-    period: "Feb 2025 to May 2025",
+    period: "Feb 2026 to May 2026",
     type: "Internship",
     highlights: [
-      "Built and maintained reusable React components for client dashboards",
-      "Developed and integrated REST APIs using Node.js and Express",
+      "Developed Node.js/Express REST APIs on PostgreSQL and built React interfaces for production applications",
+      "Worked through code reviews and agile sprints with the engineering team",
       "Improved page performance by reducing unnecessary renders and redundant API calls",
-      "Collaborated through development sprints, code reviews, and daily standups",
     ],
     tech: ["React", "Node.js", "Express", "REST APIs", "PostgreSQL", "Git & GitHub"],
   },
 ];
 export const skillTags = {
-  Languages: ["TypeScript", "JavaScript", "Python", "SQL", "C++", "C#", "PHP", "Java"],
-  "Web & Frameworks": ["React", "Next.js", "FastAPI", "Node.js", "Express.js", "Tailwind CSS", "ASP.NET Core", "EF Core", "HTML/CSS"],
+  Languages: ["TypeScript", "JavaScript", "Python", "R", "SQL", "C++", "C#", "PHP", "Java"],
+  "Web & Frameworks": ["React", "Next.js", "FastAPI", "Flask", "Node.js", "Express.js", "Tailwind CSS", "ASP.NET Core", "EF Core", "HTML/CSS"],
   "Databases & Tools": ["PostgreSQL", "MongoDB", "SQLite", "MySQL", "SQL Server", "Oracle DB", "Git", "GitHub", "Postman", "Docker"],
-  "ML & AI": ["TensorFlow", "scikit-learn", "DenseNet121", "EfficientNet-B3", "NLP", "PCA", "Grad-CAM", "OpenCV", "Gemini AI", "RAG"],
+  "ML & AI": ["scikit-learn", "TensorFlow", "Regression", "Classification", "Clustering", "NLP", "Model Evaluation", "Feature Engineering", "PCA", "Grad-CAM", "OpenCV", "Gemini AI", "RAG"],
+  "Data & Analytics": ["Python", "R", "SQL", "Data Cleaning", "EDA", "Feature Engineering", "Data Visualisation", "Pandas", "NumPy", "Matplotlib", "Seaborn", "Power BI", "Tableau", "Looker Studio", "Statistical Analysis", "A/B Testing", "ETL", "Jupyter"],
+  "Business & Analysis": ["Requirements Analysis", "Workflow Design", "E-commerce", "Customer Operations", "Project Operations", "Stakeholder Communication"],
   "Automation & DevOps": ["GitHub Actions", "n8n", "Streamlit", "Telegram API", "Google Sheets API"],
 };
 
@@ -252,8 +253,8 @@ export const projects = [
   {
     title: "RidePrice BD Fare Estimator",
     description:
-      "A browser-based fare estimator for Dhaka, powered by a regression model trained on local transport data. Estimates fares using distance, demand, weather, and peak-hour factors across more than 76 locations.",
-    tech: ["Python", "scikit-learn", "JavaScript", "Netlify"],
+      "A fare estimator covering 76 Dhaka locations, built with Python, Flask, and scikit-learn. Shows a breakdown that explains each fare, then combines the model estimate with rush-hour, late-night, and rain adjustments.",
+    tech: ["Python", "Flask", "scikit-learn", "JavaScript", "Netlify"],
     category: "AI/ML",
     color: "teal",
     live: "https://ridepricebd.netlify.app",
@@ -335,14 +336,25 @@ export const projects = [
     image: ragChatbotImg,
   },
   {
-    title: "Churn Radar",
+    title: "Customer Churn Predictor: Analyst Studio",
     description:
-      "A customer churn prediction application with individual and CSV batch scoring. A Random Forest model served through FastAPI achieves an ROC-AUC of 0.80. The Next.js dashboard generates input fields from the model schema.",
-    tech: ["Next.js", "TypeScript", "FastAPI", "scikit-learn", "Tailwind CSS"],
-    category: "AI/ML",
+      "A churn scoring app for analysts with batch scoring, customer segmentation, risk charts, and a prioritised account export so teams know who to contact first. Feature-sensitivity explanations show which factors push each customer's churn risk up or down.",
+    tech: ["Python", "scikit-learn", "Machine Learning", "Analytics"],
+    category: "Data Analytics",
     color: "violet",
     live: null,
     github: "https://github.com/TakbirZaman/Customer-Churn-Predictor",
+    featured: false,
+  },
+  {
+    title: "Loan Approval Data Preprocessing",
+    description:
+      "Prepared a 201-record, 14-variable loan dataset for modelling: mean and mode imputation, IQR-based outlier capping, categorical encoding, Min-Max normalisation, duplicate removal, and oversampling before training.",
+    tech: ["R", "Data Cleaning", "Statistics", "Feature Engineering"],
+    category: "Data Analytics",
+    color: "teal",
+    live: null,
+    github: "https://github.com/TakbirZaman/Loan-Approval-Analysis-Data-Cleaning-in-R-language",
     featured: false,
   },
   {
@@ -465,14 +477,295 @@ export const projects = [
     featured: false,
     image: clientFlowImg,
   },
+  {
+    title: "Open Studio Master: Skill Router",
+    description:
+      "A master router for a 46-skill open-weights video studio. Deterministic need-to-route lookup and per-task context budgets let an agent read one SKILL.md instead of forty-six.",
+    tech: ["Python", "Agent Skills", "ComfyUI", "Context Engineering"],
+    category: "Automation",
+    color: "amber",
+    live: null,
+    github: "https://github.com/TakbirZaman/open-studio-master",
+    featured: false,
+  },
+  {
+    title: "Journal Writer: Manuscript Agent Skill",
+    description:
+      "An agent skill that turns a rough idea, dataset, or draft into a submission-ready Q1/Q2 journal manuscript, with gated stages for framing, evidence mapping, drafting, humanizing, and audit. It never fabricates citations or journal facts.",
+    tech: ["Python", "Agent Skills", "LaTeX", "Research"],
+    category: "Automation",
+    color: "amber",
+    live: null,
+    github: "https://github.com/TakbirZaman/journal-writer",
+    featured: false,
+  },
+  {
+    title: "LLM Inference Optimizer: Benchmark Skill",
+    description:
+      "An agent skill that audits hardware and benchmarks LLM inference one variable at a time, measuring TTFT, ITL, throughput, peak VRAM, and quality drift against a baseline.",
+    tech: ["Python", "LLM", "Benchmarking", "GPU"],
+    category: "AI/ML",
+    color: "violet",
+    live: null,
+    github: "https://github.com/TakbirZaman/llm-inference-optimizer",
+    featured: false,
+  },
+  {
+    title: "Hardware Blueprint Studio",
+    description:
+      "An agent skill that turns a plain-language hardware idea into a buildable package: feasibility verdict, sourced BOM, power budget, pin-level wiring diagram, build steps, and starter firmware.",
+    tech: ["Python", "Agent Skills", "ESP32", "Arduino"],
+    category: "Automation",
+    color: "amber",
+    live: null,
+    github: "https://github.com/TakbirZaman/hw-blueprint-studio",
+    featured: false,
+  },
+  {
+    title: "Open Higgsfield Skills",
+    description:
+      "A redistributed pack of 46 agent skills that turn one prompt into a video using open-weights ComfyUI workflows, with attribution preserved.",
+    tech: ["Python", "Agent Skills", "ComfyUI", "Open Weights"],
+    category: "Automation",
+    color: "amber",
+    live: null,
+    github: "https://github.com/TakbirZaman/open-higgsfield-skills",
+    featured: false,
+  },
+  {
+    title: "Web Scraper QA Studio",
+    description:
+      "An agent skill to build, harden, and verify web scrapers with evidence-gated QA. Covers Playwright-based scraping, failure handling, and verification checks.",
+    tech: ["Python", "Playwright", "Automation", "QA"],
+    category: "Automation",
+    color: "amber",
+    live: null,
+    github: "https://github.com/TakbirZaman/web-scraper-qa-studio",
+    private: true,
+    featured: false,
+  },
+  {
+    title: "SEO & AEO Growth Studio",
+    description:
+      "An agent skill for technical SEO, AEO/GEO optimization, conversion audits, and signal-based B2B outreach.",
+    tech: ["Python", "SEO", "AEO", "Marketing"],
+    category: "Automation",
+    color: "amber",
+    live: null,
+    github: "https://github.com/TakbirZaman/seo-aeo-growth-studio",
+    private: true,
+    featured: false,
+  },
+  {
+    title: "Security Test & Review Studio",
+    description:
+      "An agent skill for security-focused code review, OWASP audit, and regression tests for every fix.",
+    tech: ["Python", "OWASP", "Code Review", "Testing"],
+    category: "Automation",
+    color: "amber",
+    live: null,
+    github: "https://github.com/TakbirZaman/security-test-review-studio",
+    private: true,
+    featured: false,
+  },
+  {
+    title: "ML Audit & Eval Studio",
+    description:
+      "An agent skill that audits ML pipelines for data leakage and builds adversarial LLM evaluation suites.",
+    tech: ["Python", "MLOps", "Data Leakage", "LLM Evaluation"],
+    category: "AI/ML",
+    color: "violet",
+    live: null,
+    github: "https://github.com/TakbirZaman/ml-audit-eval-studio",
+    private: true,
+    featured: false,
+  },
+  {
+    title: "Docs, Slides & Sheets Studio",
+    description:
+      "An agent skill for executive-grade .docx, .pptx, and .xlsx deliverables with an automated pre-export lint gate.",
+    tech: ["Python", "DOCX", "PPTX", "XLSX"],
+    category: "Automation",
+    color: "amber",
+    live: null,
+    github: "https://github.com/TakbirZaman/docs-slides-sheets-studio",
+    private: true,
+    featured: false,
+  },
+  {
+    title: "Developer Studio: Packaged Agent Skills",
+    description:
+      "A bundle of packaged agent skills including fullstack-studio, laravel-studio, and python-studio, with reusable workflows and references.",
+    tech: ["Shell", "Agent Skills", "Laravel", "Next.js", "Python"],
+    category: "Automation",
+    color: "amber",
+    live: null,
+    github: "https://github.com/TakbirZaman/Devoloper-Studio",
+    featured: false,
+  },
+  {
+    title: "Daily Cash: Expense Tracker",
+    description:
+      "A Flutter expense tracking app for recording daily cash flow, with a deployed web demo.",
+    tech: ["Dart", "Flutter", "Web"],
+    category: "Full Stack",
+    color: "teal",
+    live: "https://daily-cash-gamma.vercel.app",
+    github: "https://github.com/TakbirZaman/Daily-Cash",
+    featured: false,
+  },
+  {
+    title: "PulseCheck: URL Monitor",
+    description:
+      "A URL monitoring service built with Laravel that checks endpoints and sends email alerts when something goes down.",
+    tech: ["Laravel", "PHP", "MySQL"],
+    category: "Backend",
+    color: "indigo",
+    live: null,
+    github: "https://github.com/TakbirZaman/PulseCheck",
+    featured: false,
+  },
+  {
+    title: "SocialNest: Social Network",
+    description:
+      "A social networking application built with a PHP backend and React front end.",
+    tech: ["PHP", "React", "JavaScript"],
+    category: "Full Stack",
+    color: "teal",
+    live: null,
+    github: "https://github.com/TakbirZaman/SocialNest",
+    private: true,
+    featured: false,
+  },
+  {
+    title: "ConnectHub: Social Platform",
+    description:
+      "A role-based social media platform built with an MVC architecture using PHP and MySQL.",
+    tech: ["PHP", "MySQL", "MVC"],
+    category: "Full Stack",
+    color: "teal",
+    live: null,
+    github: "https://github.com/TakbirZaman/ConnectHub",
+    featured: false,
+  },
+  {
+    title: "Computer Vision & Pattern Recognition",
+    description:
+      "Coursework in computer vision and pattern recognition using OpenCV and PyTorch, covering detection and classification experiments.",
+    tech: ["Python", "OpenCV", "PyTorch", "Jupyter"],
+    category: "AI/ML",
+    color: "violet",
+    live: null,
+    github: "https://github.com/TakbirZaman/Computer-Vision-Pattern-Reconization",
+    featured: false,
+  },
+  {
+    title: "Student Attendance Management",
+    description:
+      "A student attendance management system built with C# and .NET using a clean architecture layout.",
+    tech: ["C#", ".NET", "Clean Architecture"],
+    category: "Full Stack",
+    color: "indigo",
+    live: null,
+    github: "https://github.com/TakbirZaman/Student_Attendance_Management",
+    featured: false,
+  },
+  {
+    title: "Face Recognition System",
+    description:
+      "A face detection and recognition system using YuNet for detection and SFace for recognition.",
+    tech: ["Python", "OpenCV", "YuNet", "SFace"],
+    category: "AI/ML",
+    color: "violet",
+    live: null,
+    github: "https://github.com/TakbirZaman/face-recognition-system",
+    featured: false,
+  },
+  {
+    title: "Energy Anomaly Detection",
+    description:
+      "An energy consumption anomaly detection project using LSTM networks in PyTorch.",
+    tech: ["Python", "PyTorch", "LSTM", "Anomaly Detection"],
+    category: "AI/ML",
+    color: "violet",
+    live: null,
+    github: "https://github.com/TakbirZaman/energy-anomaly-ml",
+    featured: false,
+  },
+  {
+    title: "Indoor Hospital Management",
+    description:
+      "A hospital management database for patients, doctors, admissions, and billing.",
+    tech: ["SQL", "Database Design", "MySQL"],
+    category: "Backend",
+    color: "indigo",
+    live: null,
+    github: "https://github.com/TakbirZaman/Indoor-Hospital-Management",
+    featured: false,
+  },
+  {
+    title: "Online Job Management Portal",
+    description:
+      "A Java desktop application for job management, task assignment, and tracking.",
+    tech: ["Java", "Desktop", "OOP"],
+    category: "Systems",
+    color: "indigo",
+    live: null,
+    github: "https://github.com/TakbirZaman/Online-Job-Management-Portal",
+    featured: false,
+  },
+  {
+    title: "Turf Football: 6v6 Browser Game",
+    description:
+      "A browser-based 6v6 football game built with HTML5 Canvas and JavaScript.",
+    tech: ["JavaScript", "HTML5 Canvas", "Game Dev"],
+    category: "Game Dev",
+    color: "amber",
+    live: null,
+    github: "https://github.com/TakbirZaman/turf-football",
+    featured: false,
+  },
+  {
+    title: "AI Email Auto-Responder",
+    description:
+      "An AI-powered email assistant that uses OpenRouter LLMs to generate context-aware email replies.",
+    tech: ["Python", "LLM", "OpenRouter", "Automation"],
+    category: "Automation",
+    color: "amber",
+    live: null,
+    github: "https://github.com/TakbirZaman/Email-auto-responder",
+    featured: false,
+  },
+  {
+    title: "Interactive 3D Portfolio",
+    description:
+      "An interactive 3D portfolio website built with TypeScript, with a live deployment.",
+    tech: ["TypeScript", "3D", "React"],
+    category: "Front End",
+    color: "teal",
+    live: "https://takbir-3d-portfolio.vercel.app",
+    github: "https://github.com/TakbirZaman/Takbir-3D-Portfolio",
+    featured: false,
+  },
+  {
+    title: "Phishing Link Detector",
+    description:
+      "A Python project for detecting phishing links.",
+    tech: ["Python", "Security", "Machine Learning"],
+    category: "AI/ML",
+    color: "violet",
+    live: null,
+    github: "https://github.com/TakbirZaman/Phishing-link-detector",
+    featured: false,
+  },
 ];
 
 export const research = [
   {
     title: "Sentiment-Based Product Grouping",
-    description: "Grouped products by review sentiment using TF-IDF features and DBSCAN clustering, with PCA for dimensionality reduction and cluster visualization.",
-    tags: ["NLP", "TF-IDF", "DBSCAN", "PCA"],
-    metrics: { method: "DBSCAN", vectorizer: "TF-IDF", reduction: "PCA" },
+    description: "Cleaned and tokenised Amazon product reviews in R, built TF-IDF features, and reduced them with PCA. Compared K-means, hierarchical clustering, and DBSCAN, choosing DBSCAN for the final sentiment-based product groups.",
+    tags: ["R", "NLP", "TF-IDF", "PCA", "DBSCAN", "K-means"],
+    metrics: { language: "R", vectorizer: "TF-IDF", reduction: "PCA", method: "DBSCAN" },
     status: "Research Project",
     icon: "🛍️",
   },
@@ -499,6 +792,14 @@ export const research = [
     metrics: { modality: "MRI", task: "Classification + segmentation" },
     status: "Research Project",
     icon: "🧠",
+  },
+  {
+    title: "Heterogeneous Graph Attention Networks for Link Prediction",
+    description: "Thesis research applying heterogeneous graph attention and BPR-based link prediction to a multi-relational drug knowledge graph, for adverse drug reaction discovery.",
+    tags: ["Knowledge Graphs", "Link Prediction", "Graph Attention", "BPR"],
+    metrics: { approach: "HGAT", task: "Link prediction" },
+    status: "Thesis Research",
+    icon: "🧬",
   },
 ];
 

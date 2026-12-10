@@ -1,5 +1,6 @@
 import { useInView } from "react-intersection-observer";
 import { motion } from "framer-motion";
+import { springIOS } from "../lib/motion";
 import { Briefcase, Calendar, MapPin, CheckCircle2 } from "lucide-react";
 import { experience } from "../data/portfolioData";
 
@@ -11,38 +12,35 @@ export default function Experience() {
       <div className="container-max">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-14"
+          initial={{ opacity: 0, y: 24, scale: 0.98 }}
+          animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
+          transition={{ ...springIOS }}
+          className="mb-14"
         >
-          <p className="text-teal-600 font-semibold text-sm tracking-widest uppercase mb-3">
-            Work History
-          </p>
           <h2 className="section-title">Experience</h2>
           <p className="section-subtitle">
-            Hands-on experience building web applications and automating business workflows.
+            Hands-on experience building web applications, automating business workflows, and working with data.
           </p>
         </motion.div>
 
         {/* Timeline */}
         <div className="relative max-w-3xl mx-auto">
           {/* Vertical line */}
-          <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary-200 via-teal-200 to-transparent" />
+          <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-slate-200" />
 
           {experience.map((job, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0, x: -30 }}
               animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.6, delay: idx * 0.15 }}
+              transition={{ ...springIOS, delay: idx * 0.15 }}
               className="relative pl-16 pb-12 last:pb-0"
             >
               {/* Timeline dot */}
-              <div className="absolute left-3.5 top-1 w-5 h-5 rounded-full bg-gradient-to-br from-primary-500 to-teal-500 border-4 border-white shadow-md" />
+              <div className="absolute left-3.5 top-1 w-5 h-5 rounded-full bg-primary-600 border-4 border-white shadow-sm" />
 
               {/* Card */}
-              <div className="card p-6 hover:border-primary-200 hover:-translate-y-0.5 transition-all duration-300">
+              <div className="card p-6 hover:border-primary-200 transition-colors duration-300">
                 {/* Header */}
                 <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
                   <div>
@@ -51,17 +49,17 @@ export default function Experience() {
                         {job.type}
                       </span>
                     </div>
-                    <h3 className="font-display text-xl font-bold text-slate-900">
+                    <h3 className="font-display text-xl font-semibold text-slate-900">
                       {job.role}
                     </h3>
                     <div className="flex items-center gap-1 mt-1">
-                      <Briefcase size={14} className="text-teal-500" />
-                      <span className="font-semibold text-teal-600">
+                      <Briefcase size={14} className="text-slate-500" aria-hidden="true" />
+                      <span className="font-medium text-primary-700">
                         {job.company}
                       </span>
                     </div>
                   </div>
-                  <div className="flex flex-col items-end gap-1 text-sm text-slate-400">
+                  <div className="flex flex-col items-end gap-1 text-sm text-slate-500">
                     <div className="flex items-center gap-1.5">
                       <Calendar size={13} />
                       {job.period}
@@ -82,7 +80,7 @@ export default function Experience() {
                     >
                       <CheckCircle2
                         size={15}
-                        className="text-teal-500 mt-0.5 shrink-0"
+                        className="text-slate-500 mt-0.5 shrink-0" aria-hidden="true"
                       />
                       {item}
                     </li>
@@ -108,7 +106,7 @@ export default function Experience() {
                       href={job.repoLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs text-teal-600 hover:text-teal-700 font-medium transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs text-primary-700 hover:underline font-medium"
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -131,15 +129,13 @@ export default function Experience() {
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.4 }}
+            transition={{ ...springIOS, delay: 0.4 }}
             className="relative pl-16"
           >
-            <div className="absolute left-3.5 top-3 w-5 h-5 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 border-4 border-white shadow-md flex items-center justify-center">
-              <div className="w-1.5 h-1.5 bg-white rounded-full animate-ping" />
-            </div>
-            <div className="inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-700 px-4 py-2.5 rounded-xl text-sm font-medium">
-              <span className="w-2 h-2 bg-amber-500 rounded-full animate-pulse" />
-              Open to full time software engineering roles
+            <div className="absolute left-3.5 top-3 w-5 h-5 rounded-full bg-primary-600 border-4 border-white shadow-sm" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 bg-slate-50 border border-slate-200 text-slate-700 px-4 py-2.5 rounded-lg text-sm font-medium">
+              <span className="w-2 h-2 bg-primary-600 rounded-full" aria-hidden="true" />
+              Open to data analyst & business analyst roles
             </div>
           </motion.div>
         </div>

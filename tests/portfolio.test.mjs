@@ -22,6 +22,16 @@ test("recruiter journey and email fallback", async () => {
     value: dom.window.navigator,
     configurable: true,
   });
+  // jsdom's EventTarget cannot convert the AbortSignal option that motion uses.
+  const eventTargetProto = dom.window.EventTarget.prototype;
+  const nativeAddEventListener = eventTargetProto.addEventListener;
+  eventTargetProto.addEventListener = function (type, listener, options) {
+    if (options && typeof options === "object" && "signal" in options) {
+      const { signal, ...rest } = options;
+      return nativeAddEventListener.call(this, type, listener, rest);
+    }
+    return nativeAddEventListener.call(this, type, listener, options);
+  };
   class IntersectionObserverMock {
     observe() {}
     unobserve() {}
@@ -98,7 +108,13 @@ test("recruiter journey and email fallback", async () => {
     await click("Show fewer projects");
     assert.equal(document.querySelectorAll("article").length, 3);
     await click("Automation");
-    assert.equal(document.querySelectorAll("article").length, 2);
+    assert.equal(
+      document.querySelectorAll("article").length,
+      Math.min(
+        6,
+        data.projects.filter((p) => p.category === "Automation").length,
+      ),
+    );
     assert.equal(
       document.querySelector('button[aria-pressed="true"]').textContent,
       "Automation",
@@ -106,14 +122,17 @@ test("recruiter journey and email fallback", async () => {
     await click("Full Stack");
     assert.equal(
       document.querySelectorAll("article").length,
-      data.projects.filter((p) => p.category === "Full Stack").length,
+      Math.min(
+        6,
+        data.projects.filter((p) => p.category === "Full Stack").length,
+      ),
     );
     await click("Selected work");
     assert.equal(document.querySelectorAll("article").length, 3);
     assert.equal(data.projects.filter((p) => p.featured).length, 3);
     assert(!JSON.stringify(data.research).match(/87\.5|95\.6|94%/));
     await act(async () => root.render(React.createElement(Hero)));
-    assert(document.body.textContent.includes("Junior Full-Stack Developer"));
+    assert(document.body.textContent.includes(data.personalInfo.title));
     assert(document.querySelector('a[href="#contact"]'));
     const resumeLink = document.querySelector("a[aria-label=\"Download resume PDF\"]");
     assert(resumeLink, "Resume download link exists");

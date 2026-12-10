@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { springSnappy } from "../lib/motion";
 
 const navLinks = [
   { label: "Projects", href: "#projects" },
@@ -25,11 +26,11 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Scroll spy via IntersectionObserver
+  // Scroll spy via IntersectionObserver. Sections below the fold are lazy,
+  // so re-scan when the DOM gains new nodes until every target exists.
   useEffect(() => {
     const ids = navLinks.map((l) => l.href.slice(1));
-    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
-    if (!sections.length) return;
+    const observed = new Set();
     const obs = new IntersectionObserver(
       (entries) => {
         const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
@@ -37,22 +38,37 @@ export default function Navbar() {
       },
       { rootMargin: "-40% 0px -55% 0px", threshold: [0, 0.25, 0.5, 1] }
     );
-    sections.forEach((s) => obs.observe(s));
-    return () => obs.disconnect();
+    const scan = () => {
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && !observed.has(el)) { observed.add(el); obs.observe(el); }
+      }
+    };
+    scan();
+    const mo = new MutationObserver(scan);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => { obs.disconnect(); mo.disconnect(); };
   }, []);
 
-  // Lock scroll + focus trap when mobile menu open
+  const wasOpenRef = useRef(false);
+
+  // Lock scroll + focus trap when mobile menu open.
+  // Only restore focus to the toggle after the menu was actually open;
+  // focusing on mount would steal focus from the page load.
   useEffect(() => {
+    let t;
     if (menuOpen) {
+      wasOpenRef.current = true;
       document.body.style.overflow = "hidden";
-      // focus first link
-      setTimeout(() => {
-        const first = menuRef.current?.querySelector("a, button");
-        first?.focus();
+      t = setTimeout(() => {
+        menuRef.current?.querySelector("a, button")?.focus();
       }, 100);
     } else {
       document.body.style.overflow = "";
-      buttonRef.current?.focus();
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false;
+        buttonRef.current?.focus();
+      }
     }
     const onKey = (e) => {
       if (e.key === "Escape") setMenuOpen(false);
@@ -67,6 +83,7 @@ export default function Navbar() {
     };
     window.addEventListener("keydown", onKey);
     return () => {
+      clearTimeout(t);
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
@@ -86,19 +103,20 @@ export default function Navbar() {
 
   return (
     <motion.nav
+      aria-label="Primary"
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      transition={{ duration: 0.4, ease: "easeOut" }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
         scrolled
-          ? "bg-white/80 backdrop-blur-md shadow-sm border-b border-slate-100"
+          ? "bg-white/70 backdrop-blur-xl shadow-sm border-b border-slate-100"
           : "bg-transparent"
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <a href="#hero" className="font-display font-bold text-xl text-slate-900 hover:text-primary-600 transition-colors">
+          <a href="#hero" className="font-display font-semibold text-xl text-slate-900 hover:text-primary-600 transition-colors">
             TZ<span className="text-primary-600">.</span>
           </a>
 
@@ -109,19 +127,26 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={active === link.href ? "page" : undefined}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                className={`relative inline-flex min-h-11 items-center px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
                   active === link.href
-                    ? "bg-primary-50 text-primary-600"
+                    ? "text-primary-600"
                     : "text-slate-600 hover:text-primary-600 hover:bg-slate-50"
                 }`}
               >
-                {link.label}
+                {active === link.href && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    className="absolute inset-0 rounded-lg bg-primary-50"
+                    transition={springSnappy}
+                  />
+                )}
+                <span className="relative z-10">{link.label}</span>
               </a>
             ))}
             <a
               href="#contact"
               aria-current={active === "#contact" ? "page" : undefined}
-              className="ml-2 bg-primary-600 text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-primary-700 transition-colors shadow-sm"
+              className="ml-2 inline-flex min-h-11 items-center bg-primary-600 text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-primary-700 transition-colors shadow-sm"
             >
               Get in Touch
             </a>
@@ -134,9 +159,9 @@ export default function Navbar() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
-            className="md:hidden p-2 rounded-lg text-slate-600 hover:text-primary-600 hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-700 transition-colors hover:bg-slate-100 hover:text-primary-700 md:hidden"
           >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
           </button>
         </div>
       </div>
@@ -150,6 +175,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
+            transition={{ type: "spring", stiffness: 300, damping: 32 }}
             className="md:hidden bg-white border-t border-slate-100 shadow-lg"
             role="dialog"
             aria-modal="true"
@@ -162,7 +188,7 @@ export default function Navbar() {
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
                   aria-current={active === link.href ? "page" : undefined}
-                  className={`px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${active === link.href ? "bg-primary-50 text-primary-600" : "text-slate-700 hover:text-primary-600 hover:bg-primary-50"}`}
+                  className={`inline-flex min-h-11 items-center px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${active === link.href ? "bg-primary-50 text-primary-600" : "text-slate-700 hover:text-primary-600 hover:bg-primary-50"}`}
                 >
                   {link.label}
                 </a>
@@ -170,7 +196,7 @@ export default function Navbar() {
               <a
                 href="#contact"
                 onClick={() => setMenuOpen(false)}
-                className="mt-2 bg-primary-600 text-white px-4 py-2.5 rounded-lg text-sm font-semibold text-center"
+                className="mt-2 flex min-h-11 items-center justify-center bg-primary-600 text-white px-4 py-2.5 rounded-lg text-sm font-medium text-center"
               >
                 Get in Touch
               </a>

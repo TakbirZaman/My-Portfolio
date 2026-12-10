@@ -3,3 +3,6 @@ dist
 .env
 .env.local
 .DS_Store
+.playwright-mcp/
+# Local review screenshots kept out of the repo
+/*.png
