@@ -77,7 +77,7 @@ export default function About() {
           >
             <h2 className="section-title mb-5">
               Turning data into decisions with<br />
-              <span className="text-primary-700">analytics, ML, and the web.</span>
+              <span className="text-primary-700">analytics, AI, and the web.</span>
             </h2>
 
             <p className="text-slate-600 leading-relaxed mb-4">
@@ -87,7 +87,7 @@ export default function About() {
               At <strong className="text-slate-800">WebtrixLab</strong>, I build Next.js applications and n8n workflows that use Gemini and external APIs, checking AI-assisted output before it goes live. During my internship at <strong className="text-slate-800">NN Services & Engineering Ltd. (NNSEL)</strong>, I developed Node.js/Express REST APIs on PostgreSQL and built React interfaces for production apps. My projects include <strong className="text-slate-800">Customer Churn Predictor</strong>, <strong className="text-slate-800">Loan Approval Data Preprocessing</strong>, <strong className="text-slate-800">RidePrice BD</strong>, <strong className="text-slate-800">TechCommerce</strong>, and <strong className="text-slate-800">Air Canvas</strong>.
             </p>
             <p className="text-slate-600 leading-relaxed mb-8">
-              I take ownership of work from requirements and analysis through development and deployment. I am looking for <strong className="text-slate-800">data analyst or business analyst</strong> opportunities in Dhaka and remotely.
+              I take ownership of work from requirements and analysis through development and deployment. I am open to <strong className="text-slate-800">data analyst, business analyst, and full-stack / AI automation</strong> opportunities in Dhaka and remotely.
             </p>
 
             {/* Highlights grid */}

@@ -26,7 +26,7 @@ export default function Hero() {
           <motion.div variants={container} initial="hidden" animate="show">
             <motion.p variants={item} className="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-medium text-slate-700">
               <span className="h-2 w-2 rounded-full bg-primary-600" aria-hidden="true" />
-              Open to data analyst and business analyst roles
+              Open to data & business analyst, full-stack, and AI automation roles
             </motion.p>
 
             <motion.h1 variants={item} className="font-display text-5xl font-semibold leading-tight text-slate-900 md:text-6xl lg:text-7xl">
@@ -109,7 +109,7 @@ export default function Hero() {
             <div className="relative h-80 w-72 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm md:h-96 md:w-80">
               <img
                 src={personalInfo.photos.hero}
-                alt="Takbir Zaman Bhuiyan, data and business analyst"
+                alt="Takbir Zaman Bhuiyan, data and business analyst, full-stack developer"
                 width="320"
                 height="384"
                 fetchPriority="high"

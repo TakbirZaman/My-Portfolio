@@ -135,7 +135,7 @@ export default function Experience() {
             <div className="absolute left-3.5 top-3 w-5 h-5 rounded-full bg-primary-600 border-4 border-white shadow-sm" aria-hidden="true" />
             <div className="inline-flex items-center gap-2 bg-slate-50 border border-slate-200 text-slate-700 px-4 py-2.5 rounded-lg text-sm font-medium">
               <span className="w-2 h-2 bg-primary-600 rounded-full" aria-hidden="true" />
-              Open to data analyst & business analyst roles
+              Open to data & business analyst, full-stack, and AI automation roles
             </div>
           </motion.div>
         </div>

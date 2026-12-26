@@ -139,7 +139,7 @@ export default function Contact() {
               Let’s discuss your next project
             </h3>
             <p className="text-slate-500 mb-4 leading-relaxed">
-              I am open to <strong className="text-slate-800">data analyst and business analyst</strong> roles in Dhaka and remotely, and I also take on full-stack builds. My analytics work in Python, R, and SQL pairs with hands-on web development. Email is the best way to reach me.
+              I am open to <strong className="text-slate-800">data analyst, business analyst, and full-stack / AI automation</strong> roles in Dhaka and remotely. My analytics work in Python, R, and SQL pairs with hands-on web development and n8n automation. Email is the best way to reach me.
             </p>
             <button onClick={copyEmail} className="mb-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary-700 bg-primary-50 border border-primary-200 px-3 py-1.5 rounded-lg hover:bg-primary-100 transition-colors">
               <Copy size={14} /> {copyStatus.email === "success" ? "Email copied" : "Copy email"}: {personalInfo.email}

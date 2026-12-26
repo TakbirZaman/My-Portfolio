@@ -21,9 +21,9 @@ import clientFlowImg from "../assets/client-flow.webp";
 
 export const personalInfo = {
   name: "Takbir Zaman Bhuiyan",
-  title: "Data & Business Analyst · Full-Stack Developer",
-  tagline: "Python · R · SQL · React · Next.js",
-  bio: "Computer Science graduate from AIUB (CGPA 3.76 / 4.0) working toward data analyst and business analyst roles. I clean and model data in Python, R, and SQL, and turn that work into tools people can use: a churn scoring app for analysts, a product-review clustering study, and a Dhaka ride fare estimator. I also build client web apps and n8n automations at WebtrixLab.",
+  title: "Data & Business Analyst · Full-Stack & AI Automation Developer",
+  tagline: "Python · R · SQL · React · Next.js · FastAPI · n8n · LLMs",
+  bio: "Computer Science graduate from AIUB (CGPA 3.76 / 4.0) open to data analyst, business analyst, and full-stack / AI automation roles. I clean and model data in Python, R, and SQL, then turn that work into tools people can use: a churn scoring app for analysts, a product-review clustering study, and a Dhaka ride fare estimator. At WebtrixLab, I build Next.js client apps and n8n automations with Gemini and external APIs, checking AI-assisted output before it goes live.",
   location: "Dhaka, Bangladesh · Remote",
   email: "takbirzamanbhuiyan@gmail.com",
   phone: "+8801631107100",

@@ -4,11 +4,11 @@ These drafts match the portfolio and resume. They have not been posted to Linked
 
 ## Headline
 
-Data & Business Analyst | Python, R, SQL | Full-Stack Developer | AIUB Graduate
+Data & Business Analyst | Full-Stack & AI Automation Developer | Python, R, SQL | AIUB Graduate
 
 ## About
 
-I am a Computer Science graduate from AIUB (CGPA 3.76/4.00) looking for data analyst or business analyst roles. I clean and model data in Python, R, and SQL, and turn that work into tools people can use: a churn scoring app for analysts, a product-review clustering study, and a Dhaka ride fare estimator. I received the Dean's Award twice.
+I am a Computer Science graduate from AIUB (CGPA 3.76/4.00) open to data analyst, business analyst, and full-stack / AI automation roles. I clean and model data in Python, R, and SQL, and turn that work into tools people can use: a churn scoring app for analysts, a product-review clustering study, and a Dhaka ride fare estimator. I received the Dean's Award twice.
 
 At WebtrixLab, I build Next.js applications and n8n automation workflows using Gemini and external APIs, checking AI-assisted output before it goes live. During my software engineering internship at NN Services & Engineering Ltd., I developed Node.js/Express REST APIs on PostgreSQL and built React interfaces for production applications.
 
@@ -19,7 +19,7 @@ My selected projects show different parts of my work:
 - Loan Approval Data Preprocessing: a 201-record dataset prepared with imputation, IQR outlier capping, encoding, normalisation, and oversampling.
 - TechCommerce: a Next.js and FastAPI storefront with product comparisons, PC compatibility checks, and administrator authorization tests.
 
-I am looking for data analyst or business analyst roles in Dhaka or remotely. My portfolio includes case studies, source links, and walkthroughs: https://takbirzamanbhuiyan-portfolio.vercel.app
+I am open to data analyst, business analyst, and full-stack / AI automation roles in Dhaka or remotely. My portfolio includes case studies, source links, and walkthroughs: https://takbirzamanbhuiyan-portfolio.vercel.app
 
 Contact: takbirzamanbhuiyan@gmail.com
 
